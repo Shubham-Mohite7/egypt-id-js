@@ -220,6 +220,20 @@ getBirthWeekday('29005170101234'); // 4 (Thursday, 1990-05-17)
 getBirthWeekday('invalid'); // null
 ```
 
+### `getBirthWeekdayName(id: string, locale?: 'en' | 'ar'): string | null`
+
+Returns the name of the birth weekday in English (the default) or Arabic, built on `getBirthWeekday`. Invalid IDs and any other locale return `null`.
+
+```ts
+import { getBirthWeekdayName } from '@mohmad-dev/egypt-id-js';
+
+// Fabricated ID fixture, born on Thursday (1990-05-17)
+getBirthWeekdayName('29005170101234'); // 'Thursday'
+getBirthWeekdayName('29005170101234', 'ar'); // 'الخميس'
+getBirthWeekdayName('29005170101234', 'fr'); // null
+getBirthWeekdayName('invalid'); // null
+```
+
 ### `getBirthDay(id: string): number | null`
 
 Returns the day of the month of birth, from 1 to 31, or `null` for an invalid ID.

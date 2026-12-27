@@ -417,6 +417,23 @@ export function getBirthWeekday(nationalId: string): number | null {
   return birthDate ? new Date(`${birthDate}T00:00:00Z`).getUTCDay() : null;
 }
 
+const WEEKDAY_NAMES = {
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  ar: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+} as const;
+
+export type EgyptIdWeekdayLocale = keyof typeof WEEKDAY_NAMES;
+
+/**
+ * Return the name of the birth weekday in English (`'en'`, the default) or
+ * Arabic (`'ar'`), or `null` for invalid IDs and other locales.
+ */
+export function getBirthWeekdayName(nationalId: string, locale: unknown = 'en'): string | null {
+  if (locale !== 'en' && locale !== 'ar') return null;
+  const weekday = getBirthWeekday(nationalId);
+  return weekday === null ? null : (WEEKDAY_NAMES[locale][weekday] ?? null);
+}
+
 /**
  * Return the completed months of age at `referenceDate` (default today), in
  * UTC, or `null` for invalid IDs. A month is completed once the same day of the
