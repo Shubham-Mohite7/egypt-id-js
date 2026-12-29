@@ -753,6 +753,18 @@ isAdult('29901150101234', 21, new Date(Date.UTC(2020, 0, 14))); // false (custom
 isAdult('invalid'); // null
 ```
 
+### `isMinor(id: string, referenceDate?: Date): boolean | null`
+
+Returns `true` when the person encoded in the ID is under 18 as of `referenceDate` (default today), `false` when they are 18 or older, or `null` instead of throwing when the ID is invalid. Built on `isAdult`, so they always agree on the birthday boundary.
+
+```ts
+import { isMinor } from '@mohmad-dev/egypt-id-js';
+
+isMinor('29901150101234', new Date(Date.UTC(2017, 0, 14))); // true (day before 18th birthday)
+isMinor('29901150101234', new Date(Date.UTC(2017, 0, 15))); // false (18th birthday)
+isMinor('invalid'); // null
+```
+
 ### `isMale(id: string): boolean | null`
 
 Returns `true` when the ID holder is male and `false` when female (built on `getGender`), or `null` instead of throwing when the ID is invalid.

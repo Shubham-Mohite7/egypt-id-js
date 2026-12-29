@@ -561,6 +561,25 @@ export function isAdult(
   return age === null ? null : age >= minAge;
 }
 
+/**
+ * Return `true` when the person encoded in an Egyptian National ID is under 18
+ * full years old as of `referenceDate` (default today), `false` when 18 or
+ * older, or `null` instead of throwing when the ID is invalid. Built on
+ * `isAdult` so the two helpers always agree.
+ *
+ * @example
+ * isMinor('29901150101234', new Date(Date.UTC(2017, 0, 14))); // true
+ * isMinor('29901150101234', new Date(Date.UTC(2017, 0, 15))); // false
+ * isMinor('invalid'); // null
+ */
+export function isMinor(
+  nationalId: string,
+  referenceDate: Date = new Date(),
+): boolean | null {
+  const adult = isAdult(nationalId, 18, referenceDate);
+  return adult === null ? null : !adult;
+}
+
 export type EgyptIdAgeGroup = 'child' | 'teen' | 'adult' | 'senior';
 
 /**
